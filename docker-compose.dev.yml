@@ -1,0 +1,37 @@
+# Development overrides — live reload, debugging, local mounts
+services:
+  nivesh-backend:
+    build:
+      target: dev
+    volumes:
+      - ./backend:/app
+      - maven_cache:/root/.m2
+    environment:
+      - SPRING_PROFILES_ACTIVE=local
+      - SPRING_DATASOURCE_URL=jdbc:h2:mem:nivesh;DB_CLOSE_DELAY=-1
+      - SPRING_DATA_REDIS_HOST=redis
+      - JAVA_TOOL_OPTIONS=-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:5005
+    ports:
+      - "8080:8080"
+      - "5005:5005"
+
+  nivesh-sandbox:
+    volumes:
+      - ./sandbox:/app
+    environment:
+      - SANDBOX_DEBUG=true
+      - SANDBOX_MAX_EXECUTION_TIME=60
+
+  nivesh-frontend:
+    build:
+      target: dev
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    environment:
+      - VITE_API_URL=http://localhost:8080
+      - VITE_AGUI_URL=http://localhost:8080/ag-ui
+
+volumes:
+  maven_cache:
+    driver: local

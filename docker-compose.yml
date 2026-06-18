@@ -1,0 +1,141 @@
+services:
+  # ─── Application Services ───────────────────────────────────────────
+
+  nivesh-backend:
+    build:
+      context: ./backend
+      dockerfile: ../infra/docker/backend/Dockerfile
+    container_name: nivesh-backend
+    ports:
+      - "8080:8080"
+    environment:
+      - SPRING_PROFILES_ACTIVE=web
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/nivesh
+      - SPRING_DATASOURCE_USERNAME=${DB_USERNAME:-nivesh}
+      - SPRING_DATASOURCE_PASSWORD=${DB_PASSWORD:-nivesh_dev}
+      - SPRING_DATA_REDIS_HOST=redis
+      - SPRING_DATA_REDIS_PORT=6379
+      - SANDBOX_URL=http://nivesh-sandbox:8090
+      - LLM_OPENAI_API_KEY=${OPENAI_API_KEY}
+      - LLM_ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+      - LLM_OLLAMA_BASE_URL=${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      nivesh-sandbox:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/actuator/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    networks:
+      - nivesh-backend
+      - nivesh-frontend
+
+  nivesh-sandbox:
+    build:
+      context: ./sandbox
+      dockerfile: ../infra/docker/sandbox/Dockerfile
+    container_name: nivesh-sandbox
+    ports:
+      - "8090:8090"
+    environment:
+      - SANDBOX_MAX_EXECUTION_TIME=${SANDBOX_MAX_EXECUTION_TIME:-30}
+      - SANDBOX_MAX_MEMORY_MB=${SANDBOX_MAX_MEMORY_MB:-512}
+      - SANDBOX_MAX_OUTPUT_CHARS=${SANDBOX_MAX_OUTPUT_CHARS:-10000}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import requests; requests.get('http://localhost:8090/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    networks:
+      - nivesh-backend
+    # Sandbox has NO access to frontend network — isolated by default
+
+  nivesh-frontend:
+    build:
+      context: ./frontend
+      dockerfile: ../infra/docker/frontend/Dockerfile
+    container_name: nivesh-frontend
+    ports:
+      - "3000:3000"
+    environment:
+      - VITE_API_URL=http://nivesh-backend:8080
+      - VITE_AGUI_URL=http://nivesh-backend:8080/ag-ui
+    depends_on:
+      nivesh-backend:
+        condition: service_healthy
+    networks:
+      - nivesh-frontend
+
+  # ─── Infrastructure Services ────────────────────────────────────────
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: nivesh-postgres
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_DB=nivesh
+      - POSTGRES_USER=${DB_USERNAME:-nivesh}
+      - POSTGRES_PASSWORD=${DB_PASSWORD:-nivesh_dev}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME:-nivesh} -d nivesh"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - nivesh-backend
+
+  redis:
+    image: redis:7-alpine
+    container_name: nivesh-redis
+    ports:
+      - "6379:6379"
+    command: redis-server --appendonly yes
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+    networks:
+      - nivesh-backend
+
+  nginx:
+    build:
+      context: ./infra/docker/nginx
+      dockerfile: Dockerfile
+    container_name: nivesh-nginx
+    ports:
+      - "80:80"
+    depends_on:
+      - nivesh-backend
+      - nivesh-frontend
+    networks:
+      - nivesh-frontend
+      - nivesh-backend
+
+# ─── Volumes ──────────────────────────────────────────────────────────
+
+volumes:
+  postgres_data:
+    driver: local
+  redis_data:
+    driver: local
+
+# ─── Networks ──────────────────────────────────────────────────────────
+
+networks:
+  nivesh-backend:
+    driver: bridge
+  nivesh-frontend:
+    driver: bridge

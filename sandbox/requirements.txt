@@ -1,0 +1,25 @@
+# ─── Web Framework ──────────────────────────────────────────────────
+flask==3.1.*
+flask-cors==5.0.*
+gunicorn==23.0.*
+
+# ─── Financial Computation ──────────────────────────────────────────
+numpy==2.2.*
+pandas==2.2.*
+scipy==1.15.*
+numpy-financial==1.1.*
+
+# ─── Document Parsing ──────────────────────────────────────────────
+PyPDF2==3.0.*
+pdfplumber==0.11.*
+Pillow==11.1.*
+pytesseract==0.3.*
+
+# ─── Data Validation ───────────────────────────────────────────────
+pydantic==2.10.*
+
+# ─── Sandbox Execution ─────────────────────────────────────────────
+RestrictedPython==7.0.*
+
+# ─── HTTP Client ───────────────────────────────────────────────────
+requests==2.32.*
