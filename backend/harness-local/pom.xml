@@ -10,16 +10,16 @@
     </parent>
     <artifactId>harness-local</artifactId>
     <name>harness-local</name>
-    <description>Local app</description>
+    <description>Local app profile (WebFlux + embedded H2)</description>
     <dependencies>
         <dependency>
             <groupId>io.agentharness</groupId>
             <artifactId>harness-web</artifactId>
-            <version>${project.version}</version>
         </dependency>
         <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-shell</artifactId>
+            <groupId>com.h2database</groupId>
+            <artifactId>h2</artifactId>
+            <scope>runtime</scope>
         </dependency>
     </dependencies>
 </project>
