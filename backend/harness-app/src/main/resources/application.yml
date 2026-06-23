@@ -1,0 +1,26 @@
+spring:
+  application:
+    name: nivesh
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY:placeholder}
+      base-url: ${OPENROUTER_BASE_URL:https://openrouter.ai/api/v1}
+      chat:
+        options:
+          model: ${OPENROUTER_MODEL:openai/gpt-4o}
+      audio:
+        speech:
+          enabled: false
+      image:
+        enabled: false
+      embedding:
+        enabled: false
+      moderation:
+        enabled: false
+
+server:
+  port: 8080
+
+logging:
+  level:
+    io.agentharness: INFO

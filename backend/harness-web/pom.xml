@@ -15,56 +15,50 @@
         <dependency>
             <groupId>io.agentharness</groupId>
             <artifactId>harness-core</artifactId>
-            <version>${project.version}</version>
         </dependency>
         <dependency>
             <groupId>io.agentharness</groupId>
             <artifactId>harness-agui</artifactId>
-            <version>${project.version}</version>
         </dependency>
         <dependency>
             <groupId>io.agentharness</groupId>
             <artifactId>harness-agents</artifactId>
-            <version>${project.version}</version>
         </dependency>
         <dependency>
             <groupId>io.agentharness</groupId>
             <artifactId>harness-collaboration</artifactId>
-            <version>${project.version}</version>
         </dependency>
         <dependency>
             <groupId>io.agentharness</groupId>
             <artifactId>harness-persistence</artifactId>
-            <version>${project.version}</version>
         </dependency>
         <dependency>
             <groupId>io.agentharness</groupId>
             <artifactId>harness-ingestion</artifactId>
-            <version>${project.version}</version>
         </dependency>
         <dependency>
             <groupId>io.agentharness</groupId>
             <artifactId>harness-security</artifactId>
-            <version>${project.version}</version>
         </dependency>
         <dependency>
             <groupId>io.agentharness</groupId>
             <artifactId>fin-india-core</artifactId>
-            <version>${project.version}</version>
         </dependency>
         <dependency>
             <groupId>io.agentharness</groupId>
             <artifactId>fin-india-agents</artifactId>
-            <version>${project.version}</version>
         </dependency>
         <dependency>
             <groupId>io.agentharness</groupId>
             <artifactId>fin-india-connectors</artifactId>
-            <version>${project.version}</version>
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-webflux</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-actuator</artifactId>
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>

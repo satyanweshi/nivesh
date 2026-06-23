@@ -7,7 +7,7 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>3.3.6</version>
+        <version>3.4.6</version>
         <relativePath/>
     </parent>
 
@@ -36,9 +36,10 @@
 
     <properties>
         <java.version>21</java.version>
-        <spring-ai.version>1.0.0-M4</spring-ai.version>
+        <spring-ai.version>1.0.9</spring-ai.version>
         <resilience4j.version>2.2.0</resilience4j.version>
-        <agui-sdk.version>0.0.1</agui-sdk.version>
+        <agui4j.version>0.0.1</agui4j.version>
+        <agui4j-spring-ai.version>1.0.1</agui4j-spring-ai.version>
     </properties>
 
     <dependencyManagement>
@@ -114,18 +115,18 @@
 
             <dependency>
                 <groupId>com.ag-ui</groupId>
-                <artifactId>core</artifactId>
-                <version>${agui-sdk.version}</version>
+                <artifactId>spring-ai</artifactId>
+                <version>${agui4j-spring-ai.version}</version>
             </dependency>
             <dependency>
                 <groupId>com.ag-ui</groupId>
-                <artifactId>client</artifactId>
-                <version>${agui-sdk.version}</version>
+                <artifactId>server</artifactId>
+                <version>${agui4j.version}</version>
             </dependency>
             <dependency>
                 <groupId>com.ag-ui</groupId>
-                <artifactId>http</artifactId>
-                <version>${agui-sdk.version}</version>
+                <artifactId>spring</artifactId>
+                <version>${agui4j.version}</version>
             </dependency>
 
             <dependency>
@@ -142,6 +143,12 @@
             <name>Spring Milestones</name>
             <url>https://repo.spring.io/milestone</url>
             <snapshots><enabled>false</enabled></snapshots>
+        </repository>
+        <repository>
+            <id>github</id>
+            <name>GitHub AG-UI-4J</name>
+            <url>https://maven.pkg.github.com/work-m8/ag-ui-4j</url>
+            <snapshots><enabled>true</enabled></snapshots>
         </repository>
     </repositories>
 </project>
